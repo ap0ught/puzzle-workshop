@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>swf render harness</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}</style>
+<script src="/ruffle/ruffle.js"></script>
+</head>
+<body>
+<script>
+window.RufflePlayer=window.RufflePlayer||{};
+window.addEventListener('DOMContentLoaded',()=>{
+  const q=new URLSearchParams(location.search);
+  const file=q.get('file');
+  const w=+(q.get('w')||512);
+  const h=+(q.get('h')||512);
+  try{
+    const ruffle=window.RufflePlayer.newest();
+    const player=ruffle.createPlayer();
+    player.style.width=w+'px';
+    player.style.height=h+'px';
+    document.body.appendChild(player);
+    player.ruffle().load(file).then(()=>{
+      // two frames: one for Ruffle to paint, one so the browser composites it.
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__RUFFLE_READY__=true;}));
+    }).catch(err=>{window.__RUFFLE_ERROR__=String(err&&err.message||err);});
+  }catch(err){window.__RUFFLE_ERROR__=String(err&&err.message||err);}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "note": "Glitch (Tiny Speck) assets converted for web use. SWFs rendered with Ruffle 0.7.1 in headless Chromium; XML converted verbatim to JSON.",
+  "license": "Public domain (CC0 1.0 Universal), per the glitch-locations/glitch-objects repository notes.",
+  "entries": [
+    {
+      "kind": "sprite",
+      "name": "background",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/background.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-background.png",
+      "stage": {
+        "w": 1731,
+        "h": 128
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "back_cave_texture",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/back_cave_texture.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-back_cave_texture.png",
+      "stage": {
+        "w": 1841,
+        "h": 833
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "back_ground_1",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/back_ground_1.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-back_ground_1.png",
+      "stage": {
+        "w": 220,
+        "h": 55
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "back_ground_2",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/back_ground_2.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-back_ground_2.png",
+      "stage": {
+        "w": 241,
+        "h": 59
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "back_ground_3",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/back_ground_3.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-back_ground_3.png",
+      "stage": {
+        "w": 205,
+        "h": 63
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "background_bottletree_1",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/background_bottletree_1.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-background_bottletree_1.png",
+      "stage": {
+        "w": 37,
+        "h": 47
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "background_bottletree_2",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/firebog/background_bottletree_2.swf",
+      "room": "firebog",
+      "output": "rendered/firebog-background_bottletree_2.png",
+      "stage": {
+        "w": 41,
+        "h": 51
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "cliff_face_bandaid_01a_al1",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/alpine_landscape/cliff_face_bandaid_01a_al1.swf",
+      "room": "alpine",
+      "output": "rendered/alpine-cliff_face_bandaid_01a_al1.png",
+      "stage": {
+        "w": 99,
+        "h": 185
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "cliff_face_bandaid_02a",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/alpine_landscape/cliff_face_bandaid_02a.swf",
+      "room": "alpine",
+      "output": "rendered/alpine-cliff_face_bandaid_02a.png",
+      "stage": {
+        "w": 51,
+        "h": 182
+      }
+    },
+    {
+      "kind": "sprite",
+      "name": "cliff_face_bandaid_topper_01a_al1",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-locations/master/source/alpine_landscape/cliff_face_bandaid_topper_01a_al1.swf",
+      "room": "alpine",
+      "output": "rendered/alpine-cliff_face_bandaid_topper_01a_al1.png",
+      "stage": {
+        "w": 185,
+        "h": 213
+      }
+    },
+    {
+      "kind": "object",
+      "name": "PDOADP8FT3V22TI",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-objects/master/PDOADP8FT3V22TI.xml",
+      "output": "objects/PDOADP8FT3V22TI.json",
+      "label": "Apoidea"
+    },
+    {
+      "kind": "object",
+      "name": "BDOAES8FT3V22UJ",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-objects/master/BDOAES8FT3V22UJ.xml",
+      "output": "objects/BDOAES8FT3V22UJ.json",
+      "label": "Private Furniture Storage"
+    },
+    {
+      "kind": "object",
+      "name": "DDOADU8FT3V22TO",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-objects/master/DDOADU8FT3V22TO.xml",
+      "output": "objects/DDOADU8FT3V22TO.json",
+      "label": "Achievements"
+    },
+    {
+      "kind": "object",
+      "name": "RIF58P0PC56371M",
+      "source": "https://raw.githubusercontent.com/ap0ught/glitch-objects/master/RIF58P0PC56371M.xml",
+      "output": "objects/RIF58P0PC56371M.json",
+      "label": "Questopia!"
+    }
+  ]
+}

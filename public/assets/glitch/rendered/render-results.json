@@ -1,0 +1,62 @@
+[
+  {
+    "src": "firebog-background.swf",
+    "out": "public/assets/glitch/rendered/firebog-background.png",
+    "width": 1731,
+    "height": 128
+  },
+  {
+    "src": "firebog-back_cave_texture.swf",
+    "out": "public/assets/glitch/rendered/firebog-back_cave_texture.png",
+    "width": 1841,
+    "height": 833
+  },
+  {
+    "src": "firebog-back_ground_1.swf",
+    "out": "public/assets/glitch/rendered/firebog-back_ground_1.png",
+    "width": 220,
+    "height": 55
+  },
+  {
+    "src": "firebog-back_ground_2.swf",
+    "out": "public/assets/glitch/rendered/firebog-back_ground_2.png",
+    "width": 241,
+    "height": 59
+  },
+  {
+    "src": "firebog-back_ground_3.swf",
+    "out": "public/assets/glitch/rendered/firebog-back_ground_3.png",
+    "width": 205,
+    "height": 63
+  },
+  {
+    "src": "firebog-background_bottletree_1.swf",
+    "out": "public/assets/glitch/rendered/firebog-background_bottletree_1.png",
+    "width": 37,
+    "height": 47
+  },
+  {
+    "src": "firebog-background_bottletree_2.swf",
+    "out": "public/assets/glitch/rendered/firebog-background_bottletree_2.png",
+    "width": 41,
+    "height": 51
+  },
+  {
+    "src": "alpine-cliff_face_bandaid_01a_al1.swf",
+    "out": "public/assets/glitch/rendered/alpine-cliff_face_bandaid_01a_al1.png",
+    "width": 99,
+    "height": 185
+  },
+  {
+    "src": "alpine-cliff_face_bandaid_02a.swf",
+    "out": "public/assets/glitch/rendered/alpine-cliff_face_bandaid_02a.png",
+    "width": 51,
+    "height": 182
+  },
+  {
+    "src": "alpine-cliff_face_bandaid_topper_01a_al1.swf",
+    "out": "public/assets/glitch/rendered/alpine-cliff_face_bandaid_topper_01a_al1.png",
+    "width": 185,
+    "height": 213
+  }
+]
