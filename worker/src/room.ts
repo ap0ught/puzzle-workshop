@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { initial, act, check } from '../../src/lib/game.ts';
+import { initial, act, check, puzzles } from '../../src/lib/game.ts';
 import type { Env } from './env';
 
 /** Room codes are the Durable Object name, so keep them a fixed, boring shape. */
@@ -8,6 +8,18 @@ const CODE = /^[A-Z0-9]{8}$/;
 /** Matches the client: eight uppercase alphanumerics. */
 export function validCode(code: unknown): code is string {
   return typeof code === 'string' && CODE.test(code);
+}
+
+/**
+ * A lineup is the ordered list of puzzle kinds (indices into `puzzles`) for a
+ * run's rooms. Duplicates are allowed; empty and oversized lineups are not.
+ * Returns the cleaned list, or undefined to fall back to the default eight.
+ */
+export function validLineup(lineup: unknown): number[] | undefined {
+  if (!Array.isArray(lineup)) return undefined;
+  const kinds = lineup.map((k) => Number(k)).filter((k) => Number.isInteger(k) && k >= 0 && k < puzzles.length);
+  if (kinds.length === 0 || kinds.length > 16) return undefined;
+  return kinds;
 }
 
 export const MAX_PLAYERS = 2;
@@ -48,7 +60,11 @@ export class Room extends DurableObject<Env> {
   }
 
   async #persist(): Promise<void> {
-    await this.ctx.storage.sql.exec('UPDATE room SET state = ?1 WHERE id = 1', JSON.stringify(this.#state));
+    // INSERT OR REPLACE, not UPDATE: the constructor creates the table but never
+    // the row, so a bare UPDATE matches zero rows and the state is never written
+    // to durable storage. Without this, the room only lives in the instance's
+    // memory and vanishes the moment the object is recycled or re-hydrated.
+    await this.ctx.storage.sql.exec('INSERT OR REPLACE INTO room (id, state) VALUES (1, ?1)', JSON.stringify(this.#state));
   }
 
   /**
@@ -86,10 +102,10 @@ export class Room extends DurableObject<Env> {
     return this.#state !== null;
   }
 
-  async create(name: string) {
+  async create(name: string, lineup?: number[]) {
     if (this.#state) throw new RoomError('Room already exists.', 409);
     const before = JSON.stringify(this.#state);
-    const state = initial();
+    const state = initial(lineup);
     state.players.push({ id: 1, name: name.slice(0, 20), token: crypto.randomUUID(), x: 45, y: 60 });
     this.#state = state;
     await this.#commit(before);
@@ -178,7 +194,7 @@ export class Room extends DurableObject<Env> {
     try {
       switch (body?.type) {
         case 'create':
-          return json(await this.create(String(body.name || 'Player 1')));
+          return json(await this.create(String(body.name || 'Player 1'), validLineup(body.lineup)));
         case 'join':
           return json(await this.join(String(body.name || 'Player 2')));
         default:

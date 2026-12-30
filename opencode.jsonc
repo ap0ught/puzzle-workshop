@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // This project talks to Cloudflare (room Worker deploy, Durable Objects),
+  // so the globally-disabled cloudflare MCP server is enabled here. Auth is
+  // OAuth: run `opencode mcp auth cloudflare` once per machine.
+  "mcp": {
+    "cloudflare": {
+      "enabled": true
+    }
+  }
+}

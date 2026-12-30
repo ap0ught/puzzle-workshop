@@ -1,0 +1,17 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const ID=process.argv[2]||'GIFPD818SEI26JR';
+const W=process.argv[3]||'';
+const q=W?'?render=1&w='+W:'?render=1';
+const browser=await chromium.launch({args:['--force-color-profile=srgb']});
+const page=await browser.newPage({viewport:{width:1200,height:700}});
+await page.goto('http://127.0.0.1:8901/'+q+ID,{waitUntil:'load',timeout:60000});
+await page.waitForFunction(()=>window.__RENDER_READY__===true,null,{timeout:90000});
+await page.waitForTimeout(700);
+const st=await page.evaluate(()=>({rw:window.__RENDER_W,rh:window.__RENDER_H}));
+await page.setViewportSize({width:st.rw+50,height:st.rh+50});
+await page.waitForTimeout(300);
+const out='/tmp/opencode/rooms/render-'+(W||'full')+'-'+ID+'.png';
+await page.screenshot({path:out,clip:{x:0,y:0,width:st.rw,height:st.rh}});
+console.log('saved',out,st.rw+'x'+st.rh);
+await browser.close();

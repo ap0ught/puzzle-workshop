@@ -1,0 +1,109 @@
+{
+  "viewer": "https://ap0ught.github.io/CAT422-glitch-location-viewer/?render=1#/",
+  "rooms": [
+    {
+      "id": "GIFPD818SEI26JR",
+      "name": "Baram Sum",
+      "order": 1,
+      "biome": "desert",
+      "puzzle": "Balance Scales",
+      "kind": "weight",
+      "notes": "desert · Balance Scales (weight)",
+      "width": 6000,
+      "height": 1000,
+      "asset": "/assets/glitch-rooms/GIFPD818SEI26JR.png",
+      "renderedAt": 1791868657093.1646
+    },
+    {
+      "id": "GIF44E96U4I2OQK",
+      "name": "Keidler Caims",
+      "order": 2,
+      "biome": "forest",
+      "puzzle": "Forest Camp",
+      "kind": "tent",
+      "notes": "forest · Forest Camp (tent)",
+      "width": 6000,
+      "height": 1000,
+      "asset": "/assets/glitch-rooms/GIF44E96U4I2OQK.png",
+      "renderedAt": 1791868663819.8403
+    },
+    {
+      "id": "GA9QR2STO832N8E",
+      "name": "Malika Whim",
+      "order": 3,
+      "biome": "water",
+      "puzzle": "Waterworks",
+      "kind": "pipe",
+      "notes": "water · Waterworks (pipe)",
+      "width": 5000,
+      "height": 1200,
+      "asset": "/assets/glitch-rooms/GA9QR2STO832N8E.png",
+      "renderedAt": 1791871289289.9785
+    },
+    {
+      "id": "GDOC74759ST2IG1",
+      "name": "Autumn Lodge",
+      "order": 4,
+      "biome": "city",
+      "puzzle": "The Slider",
+      "kind": "tile",
+      "notes": "city · The Slider (tile)",
+      "width": 6000,
+      "height": 1000,
+      "asset": "/assets/glitch-rooms/GDOC74759ST2IG1.png",
+      "renderedAt": 1791868678239.021
+    },
+    {
+      "id": "GHF70EIUS0D3RDM",
+      "name": "Icicle Dangles",
+      "order": 5,
+      "biome": "snow",
+      "puzzle": "Beam Routing",
+      "kind": "mirror",
+      "notes": "snow · Beam Routing (mirror)",
+      "width": 6000,
+      "height": 800,
+      "asset": "/assets/glitch-rooms/GHF70EIUS0D3RDM.png",
+      "renderedAt": 1791868687871.2273
+    },
+    {
+      "id": "GA524M0OMOE2OGT",
+      "name": "BloodyHell",
+      "order": 6,
+      "biome": "dark",
+      "puzzle": "Lights Out",
+      "kind": "switch",
+      "notes": "dark · Lights Out (switch)",
+      "width": 5000,
+      "height": 1200,
+      "asset": "/assets/glitch-rooms/GA524M0OMOE2OGT.png",
+      "renderedAt": 1791871296142.776
+    },
+    {
+      "id": "GM413SQ6LRN58",
+      "name": "East Spice",
+      "order": 7,
+      "biome": "industrial",
+      "puzzle": "Electrical Circuit",
+      "kind": "battery",
+      "notes": "industrial · Electrical Circuit (battery)",
+      "width": 6000,
+      "height": 2000,
+      "asset": "/assets/glitch-rooms/GM413SQ6LRN58.png",
+      "renderedAt": 1791868702069.6067
+    },
+    {
+      "id": "GM410QQ0CHARO",
+      "name": "Flipside",
+      "order": 8,
+      "biome": "industrial",
+      "puzzle": "Gear Machine",
+      "kind": "gear",
+      "notes": "industrial · Gear Machine (gear)",
+      "width": 8000,
+      "height": 2000,
+      "asset": "/assets/glitch-rooms/GM410QQ0CHARO.png",
+      "renderedAt": 1791868714071.6294
+    }
+  ]
+}

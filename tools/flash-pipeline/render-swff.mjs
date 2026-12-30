@@ -108,7 +108,24 @@ try{
       await page.close();
       continue;
     }
-    await page.waitForTimeout(250);
+    // Freeze the timeline at frame 1: load() resolves once the first frame
+    // is on the canvas, and suspend() stops the movie from advancing, so
+    // captures of animated SWFs are deterministic across runs.
+    await page.evaluate(() => {
+      const p=document.querySelector('ruffle-player');
+      if(p&&p.ruffle)p.ruffle().suspend();
+    });
+    await page.waitForTimeout(100);
+    // Strip Ruffle's shadow-DOM UI overlays (hardware-acceleration notice,
+    // unmute button, load bar) so the screenshot contains only the SWF.
+    await page.evaluate(() => {
+      const sr=document.querySelector('ruffle-player')?.shadowRoot;
+      if(!sr)return;
+      for(const id of['hardware-acceleration-modal','unmute-overlay']){
+        sr.querySelector('#'+id)?.remove();
+      }
+      sr.querySelectorAll('.loadbar').forEach(el=>el.remove());
+    });
     const outPath=path.join(outDir,path.basename(f).replace(/\.swf$/i,'')+'.png');
     await page.screenshot({path:outPath,clip:{x:0,y:0,width:w,height:h}});
     results.push({src:path.basename(f),out:path.relative(process.cwd(),outPath),width:w,height:h});

@@ -21,8 +21,14 @@ window.addEventListener('DOMContentLoaded',()=>{
     player.style.height=h+'px';
     document.body.appendChild(player);
     player.ruffle().load(file).then(()=>{
-      // two frames: one for Ruffle to paint, one so the browser composites it.
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__RUFFLE_READY__=true;}));
+      // Freeze the timeline one frame after the first paint: animated SWFs
+      // would otherwise advance a variable number of frames before the
+      // screenshot, making captures non-deterministic.
+      requestAnimationFrame(()=>{
+        try{player.ruffle().suspend();}catch{}
+        // second frame so the browser composites the frozen frame.
+        requestAnimationFrame(()=>{window.__RUFFLE_READY__=true;});
+      });
     }).catch(err=>{window.__RUFFLE_ERROR__=String(err&&err.message||err);});
   }catch(err){window.__RUFFLE_ERROR__=String(err&&err.message||err);}
 });

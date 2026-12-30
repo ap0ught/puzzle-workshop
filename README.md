@@ -53,7 +53,7 @@ Commit both the source changes and the rebuilt `docs/` directory. The deployment
 
 - All eight workshop puzzles, room progression, announcements, and shared trays.
 - Three initially open rooms; completed rooms close and lock.
-- Used puzzle pieces move into the main-room box. Unused tray pieces return to the floor.
+- Used puzzle pieces move into the main-room as a backpack and can be used later on in another room. Unused tray pieces return to the floor.
 - Load tray from pockets and the temporary TEST shortcut to load matching room pieces.
 - Fighter packages progress through 3×3, 4×4, 5×5, 6×6, 7×7, and 8×8 picture grids.
 - Picture recruitment uses **click-and-swap**, with every cell filled. Select one piece, then select any other piece.

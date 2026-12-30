@@ -44,7 +44,10 @@ try{
  assert.ok(tokenA);assert.equal(created.body().player,1);assert.equal(created.body().state.players.length,1);assert.equal(created.body().state.players[0].name,'Ada');assert.equal(created.body().state.players[0].token,undefined);assert.equal(created.headers['access-control-allow-origin'],ORIGIN);
  const seen=await request('GET','/api/room/'+code);assert.equal(seen.status,200);assert.equal(seen.body().state.players[0].token,undefined);
  assert.equal((await request('GET','/api/room/ABC')).status,400);
- const missing=await request('GET','/api/room/ZZZZZZZZ');assert.equal(missing.status,404);assert.equal(missing.body().error,'Room not found.');
+  const missing=await request('GET','/api/room/ZZZZZZZZ');assert.equal(missing.status,404);assert.equal(missing.body().error,'Room not found.');
+  const linedUp=await request('POST','/api/room',{body:{type:'create',name:'Lin',lineup:[0,0,2]}});assert.equal(linedUp.status,200);assert.deepEqual(linedUp.body().state.lineup,[0,0,2]);assert.equal(linedUp.body().state.rooms.length,3);assert.equal(linedUp.body().state.rooms[1].kind,0);
+  const invalidLineup=await request('POST','/api/room',{body:{type:'create',name:'Bad',lineup:[99]}});assert.equal(invalidLineup.status,200);assert.deepEqual(invalidLineup.body().state.lineup,[0,1,2,3,4,5,6,7]);assert.equal(invalidLineup.body().state.rooms.length,8);
+  const emptyLineup=await request('POST','/api/room',{body:{type:'create',name:'Empty',lineup:[]}});assert.deepEqual(emptyLineup.body().state.lineup,[0,1,2,3,4,5,6,7]);
  const joined=await request('POST','/api/room/'+code,{body:{type:'join',code,name:'Bo'}});assert.equal(joined.status,200);tokenB=joined.body().token;assert.equal(joined.body().player,2);assert.equal(joined.body().state.players.length,2);assert.equal(joined.body().state.players[1].token,undefined);
  assert.equal((await request('POST','/api/room/'+code,{body:{type:'join',code,name:'Cy'}})).status,409);
  const stale=await request('POST','/api/room/'+code,{body:{type:'move',code,token:'bogus',x:10,y:10}});assert.equal(stale.status,400);assert.equal(stale.body().error,'Player session expired. Rejoin the room.');

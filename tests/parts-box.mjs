@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {initial,act,check} from '../src/lib/game.ts';
 const s=initial();s.players=[{id:1,token:'a',name:'A'},{id:2,token:'b',name:'B'}];s.unlocked.push(4);
-for(let c=0;c<6;c++){const id='weight'+c;s.balance[c]=id;const it=s.items.find(i=>i.id===id);it.cell='4:'+c;it.owner=null;}
+for(let c=0;c<6;c++){const id='weight'+c;s.rooms[4].grid[c]=id;const it=s.items.find(i=>i.id===id);it.cell='4:'+c;it.owner=null;}
 s.items.find(i=>i.id==='gear0').owner='tray:4';s.items.find(i=>i.id==='tile0').owner=2;
 check(s);
 const used=s.items.filter(i=>i.type==='weight');assert.ok(used.every(i=>i.owner==='box'&&i.cell===null));assert.equal(s.items.find(i=>i.id==='gear0').owner,null);assert.equal(s.items.find(i=>i.id==='tile0').owner,2);
